@@ -5,6 +5,8 @@ import com.sportflow.live.dto.MatchEndRequest;
 import com.sportflow.live.dto.MatchStartRequest;
 import com.sportflow.live.dto.ScoreUpdateRequest;
 import com.sportflow.live.entity.LiveEvent;
+import com.sportflow.live.event.EventPublisher;
+import com.sportflow.live.event.MatchFinishedEvent;
 import com.sportflow.live.grpc.EventType;
 import com.sportflow.live.registry.LiveStreamRegistry;
 import com.sportflow.live.repository.LiveEventRepository;
@@ -12,6 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -23,8 +26,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class LiveEventServiceTest {
@@ -34,6 +36,9 @@ class LiveEventServiceTest {
 
     @Mock
     private LiveStreamRegistry streamRegistry;
+
+    @Mock
+    private EventPublisher eventPublisher;
 
     @InjectMocks
     private LiveEventService liveEventService;
@@ -46,7 +51,7 @@ class LiveEventServiceTest {
     }
 
     @Test
-    @DisplayName("startMatch saves event and broadcasts proto to subscribers")
+    @DisplayName("startMatch saves event, broadcasts proto, and does not publish match.finished")
     void testStartMatch() {
         MatchStartRequest request = new MatchStartRequest("Athlete A", "Athlete B");
         when(eventRepository.save(any(LiveEvent.class))).thenAnswer(inv -> inv.getArgument(0));
@@ -63,10 +68,11 @@ class LiveEventServiceTest {
 
         verify(eventRepository).save(any(LiveEvent.class));
         verify(streamRegistry).broadcast(eq(competitionId), any(com.sportflow.live.grpc.LiveEvent.class));
+        verifyNoInteractions(eventPublisher);
     }
 
     @Test
-    @DisplayName("updateScore saves SCORE_UPDATE event and broadcasts")
+    @DisplayName("updateScore saves SCORE_UPDATE event, broadcasts, and does not publish match.finished")
     void testUpdateScore() {
         ScoreUpdateRequest request = new ScoreUpdateRequest("Athlete A", "Athlete B", 2, 1);
         when(eventRepository.save(any(LiveEvent.class))).thenAnswer(inv -> inv.getArgument(0));
@@ -79,11 +85,12 @@ class LiveEventServiceTest {
 
         verify(eventRepository).save(any(LiveEvent.class));
         verify(streamRegistry).broadcast(eq(competitionId), any(com.sportflow.live.grpc.LiveEvent.class));
+        verifyNoInteractions(eventPublisher);
     }
 
     @Test
-    @DisplayName("endMatch saves END event and broadcasts")
-    void testEndMatch() {
+    @DisplayName("endMatch saves END event, broadcasts, and publishes match.finished with winner A")
+    void testEndMatch_WinnerA() {
         MatchEndRequest request = new MatchEndRequest("Athlete A", "Athlete B", 3, 1);
         when(eventRepository.save(any(LiveEvent.class))).thenAnswer(inv -> inv.getArgument(0));
 
@@ -95,6 +102,40 @@ class LiveEventServiceTest {
 
         verify(eventRepository).save(any(LiveEvent.class));
         verify(streamRegistry).broadcast(eq(competitionId), any(com.sportflow.live.grpc.LiveEvent.class));
+
+        ArgumentCaptor<MatchFinishedEvent> captor = ArgumentCaptor.forClass(MatchFinishedEvent.class);
+        verify(eventPublisher).publishMatchFinished(captor.capture());
+        assertThat(captor.getValue().competitionId()).isEqualTo(competitionId);
+        assertThat(captor.getValue().scoreA()).isEqualTo(3);
+        assertThat(captor.getValue().scoreB()).isEqualTo(1);
+        assertThat(captor.getValue().winner()).isEqualTo("Athlete A");
+        assertThat(captor.getValue().timestamp()).isNotNull();
+    }
+
+    @Test
+    @DisplayName("endMatch publishes match.finished with winner B when scoreB > scoreA")
+    void testEndMatch_WinnerB() {
+        MatchEndRequest request = new MatchEndRequest("Athlete A", "Athlete B", 1, 5);
+        when(eventRepository.save(any(LiveEvent.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        liveEventService.endMatch(competitionId, request);
+
+        ArgumentCaptor<MatchFinishedEvent> captor = ArgumentCaptor.forClass(MatchFinishedEvent.class);
+        verify(eventPublisher).publishMatchFinished(captor.capture());
+        assertThat(captor.getValue().winner()).isEqualTo("Athlete B");
+    }
+
+    @Test
+    @DisplayName("endMatch publishes match.finished with DRAW when scores are tied")
+    void testEndMatch_Draw() {
+        MatchEndRequest request = new MatchEndRequest("Athlete A", "Athlete B", 2, 2);
+        when(eventRepository.save(any(LiveEvent.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        liveEventService.endMatch(competitionId, request);
+
+        ArgumentCaptor<MatchFinishedEvent> captor = ArgumentCaptor.forClass(MatchFinishedEvent.class);
+        verify(eventPublisher).publishMatchFinished(captor.capture());
+        assertThat(captor.getValue().winner()).isEqualTo("DRAW");
     }
 
     @Test
