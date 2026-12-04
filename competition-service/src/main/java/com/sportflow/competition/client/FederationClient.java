@@ -1,5 +1,6 @@
 package com.sportflow.competition.client;
 
 public interface FederationClient {
-    boolean verifyLicense(String licenseNumber);
+    LicenseVerificationResult verifyLicense(String licenseNumber);
+    FederalInfo getFederalInfo(String licenseNumber);
 }
