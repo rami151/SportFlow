@@ -2,6 +2,8 @@ package com.sportflow.live.service;
 
 import com.sportflow.live.dto.*;
 import com.sportflow.live.entity.LiveEvent;
+import com.sportflow.live.event.EventPublisher;
+import com.sportflow.live.event.MatchFinishedEvent;
 import com.sportflow.live.grpc.EventType;
 import com.sportflow.live.registry.LiveStreamRegistry;
 import com.sportflow.live.repository.LiveEventRepository;
@@ -22,10 +24,14 @@ public class LiveEventService {
 
     private final LiveEventRepository eventRepository;
     private final LiveStreamRegistry streamRegistry;
+    private final EventPublisher eventPublisher;
 
-    public LiveEventService(LiveEventRepository eventRepository, LiveStreamRegistry streamRegistry) {
+    public LiveEventService(LiveEventRepository eventRepository,
+                            LiveStreamRegistry streamRegistry,
+                            EventPublisher eventPublisher) {
         this.eventRepository = eventRepository;
         this.streamRegistry = streamRegistry;
+        this.eventPublisher = eventPublisher;
     }
 
     public LiveEventResponse startMatch(String competitionId, MatchStartRequest request) {
@@ -87,7 +93,27 @@ public class LiveEventService {
 
         LiveEvent saved = eventRepository.save(event);
         broadcastProto(saved);
+
+        String winner = resolveWinner(request.athleteA(), request.athleteB(), request.scoreA(), request.scoreB());
+        eventPublisher.publishMatchFinished(new MatchFinishedEvent(
+                competitionId,
+                request.scoreA(),
+                request.scoreB(),
+                winner,
+                Instant.now()
+        ));
+
         return toResponse(saved);
+    }
+
+    private String resolveWinner(String athleteA, String athleteB, int scoreA, int scoreB) {
+        if (scoreA > scoreB) {
+            return athleteA;
+        }
+        if (scoreB > scoreA) {
+            return athleteB;
+        }
+        return "DRAW";
     }
 
     @Transactional(readOnly = true)

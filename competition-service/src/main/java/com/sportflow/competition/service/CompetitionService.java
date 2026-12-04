@@ -4,6 +4,10 @@ import com.sportflow.competition.client.EligibilityCheckResult;
 import com.sportflow.competition.client.EligibilityClient;
 import com.sportflow.competition.dto.*;
 import com.sportflow.competition.entity.*;
+import com.sportflow.competition.event.CompetitionCreatedEvent;
+import com.sportflow.competition.event.EventPublisher;
+import com.sportflow.competition.event.RegistrationCreatedEvent;
+import com.sportflow.competition.event.RegistrationRejectedEvent;
 import com.sportflow.competition.exception.*;
 import com.sportflow.competition.repository.CompetitionRepository;
 import com.sportflow.competition.repository.RegistrationRepository;
@@ -25,13 +29,16 @@ public class CompetitionService {
     private final CompetitionRepository competitionRepository;
     private final RegistrationRepository registrationRepository;
     private final EligibilityClient eligibilityClient;
+    private final EventPublisher eventPublisher;
 
     public CompetitionService(CompetitionRepository competitionRepository,
                               RegistrationRepository registrationRepository,
-                              EligibilityClient eligibilityClient) {
+                              EligibilityClient eligibilityClient,
+                              EventPublisher eventPublisher) {
         this.competitionRepository = competitionRepository;
         this.registrationRepository = registrationRepository;
         this.eligibilityClient = eligibilityClient;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional(readOnly = true)
@@ -61,6 +68,12 @@ public class CompetitionService {
 
         Competition saved = competitionRepository.save(comp);
         log.info("Created competition '{}' with id {}", saved.getName(), saved.getId());
+        eventPublisher.publishCompetitionCreated(new CompetitionCreatedEvent(
+                saved.getId(),
+                saved.getName(),
+                saved.getDate(),
+                Instant.now()
+        ));
         return toCompetitionResponse(saved);
     }
 
@@ -89,6 +102,7 @@ public class CompetitionService {
         log.info("Deleted competition with id {}", id);
     }
 
+    @Transactional(noRollbackFor = EligibilityServiceUnavailableException.class)
     public RegistrationResponse registerAthlete(UUID competitionId, RegistrationCreateRequest request) {
         log.info("Registering athlete {} for competition {}", request.athleteId(), competitionId);
 
@@ -126,6 +140,14 @@ public class CompetitionService {
         Registration saved = registrationRepository.saveAndFlush(registration);
         log.info("Athlete {} registration saved as PENDING, registrationId: {}", request.athleteId(), saved.getId());
 
+        eventPublisher.publishRegistrationCreated(new RegistrationCreatedEvent(
+                saved.getId(),
+                saved.getAthleteId(),
+                saved.getCompetitionId(),
+                saved.getStatus().name(),
+                Instant.now()
+        ));
+
         // Perform gRPC Eligibility Check
         try {
             EligibilityCheckResult eligibilityResult = eligibilityClient.checkEligibility(
@@ -140,15 +162,24 @@ public class CompetitionService {
             if (eligibilityResult.eligible()) {
                 saved.setStatus(RegistrationStatus.ACCEPTED);
                 saved.setRejectionReason(null);
+                saved = registrationRepository.save(saved);
                 log.info("Eligibility check passed for athlete {}, registration {} ACCEPTED", request.athleteId(), saved.getId());
             } else {
                 saved.setStatus(RegistrationStatus.REJECTED);
                 saved.setRejectionReason(eligibilityResult.reason());
+                saved = registrationRepository.save(saved);
                 log.info("Eligibility check failed for athlete {}, registration {} REJECTED: {}",
                         request.athleteId(), saved.getId(), eligibilityResult.reason());
+
+                eventPublisher.publishRegistrationRejected(new RegistrationRejectedEvent(
+                        saved.getId(),
+                        saved.getAthleteId(),
+                        saved.getCompetitionId(),
+                        saved.getRejectionReason(),
+                        Instant.now()
+                ));
             }
 
-            saved = registrationRepository.save(saved);
             return toRegistrationResponse(saved);
 
         } catch (EligibilityServiceUnavailableException ex) {
