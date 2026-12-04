@@ -2,6 +2,8 @@ package com.sportflow.competition.service;
 
 import com.sportflow.competition.client.EligibilityCheckResult;
 import com.sportflow.competition.client.EligibilityClient;
+import com.sportflow.competition.client.FederationClient;
+import com.sportflow.competition.client.LicenseVerificationResult;
 import com.sportflow.competition.dto.*;
 import com.sportflow.competition.entity.*;
 import com.sportflow.competition.event.CompetitionCreatedEvent;
@@ -28,15 +30,18 @@ public class CompetitionService {
 
     private final CompetitionRepository competitionRepository;
     private final RegistrationRepository registrationRepository;
+    private final FederationClient federationClient;
     private final EligibilityClient eligibilityClient;
     private final EventPublisher eventPublisher;
 
     public CompetitionService(CompetitionRepository competitionRepository,
                               RegistrationRepository registrationRepository,
+                              FederationClient federationClient,
                               EligibilityClient eligibilityClient,
                               EventPublisher eventPublisher) {
         this.competitionRepository = competitionRepository;
         this.registrationRepository = registrationRepository;
+        this.federationClient = federationClient;
         this.eligibilityClient = eligibilityClient;
         this.eventPublisher = eventPublisher;
     }
@@ -148,7 +153,21 @@ public class CompetitionService {
                 Instant.now()
         ));
 
-        // Perform gRPC Eligibility Check
+        // Step 1: Federation SOAP/Mock License Verification BEFORE Eligibility gRPC
+        try {
+            LicenseVerificationResult licenseResult = federationClient.verifyLicense(request.licenseNumber());
+            if (!licenseResult.valid()) {
+                log.info("License '{}' invalid/expired for athlete {}, registration {} REJECTED",
+                        request.licenseNumber(), request.athleteId(), saved.getId());
+                return rejectRegistration(saved, "LICENSE_EXPIRED");
+            }
+        } catch (LicenseNotFoundException ex) {
+            log.info("License '{}' not found for athlete {}, registration {} REJECTED: {}",
+                    request.licenseNumber(), request.athleteId(), saved.getId(), ex.getMessage());
+            return rejectRegistration(saved, "LICENSE_NOT_FOUND");
+        }
+
+        // Step 2: Perform gRPC Eligibility Check
         try {
             EligibilityCheckResult eligibilityResult = eligibilityClient.checkEligibility(
                     request.athleteId(),
@@ -164,23 +183,10 @@ public class CompetitionService {
                 saved.setRejectionReason(null);
                 saved = registrationRepository.save(saved);
                 log.info("Eligibility check passed for athlete {}, registration {} ACCEPTED", request.athleteId(), saved.getId());
-            } else {
-                saved.setStatus(RegistrationStatus.REJECTED);
-                saved.setRejectionReason(eligibilityResult.reason());
-                saved = registrationRepository.save(saved);
-                log.info("Eligibility check failed for athlete {}, registration {} REJECTED: {}",
-                        request.athleteId(), saved.getId(), eligibilityResult.reason());
-
-                eventPublisher.publishRegistrationRejected(new RegistrationRejectedEvent(
-                        saved.getId(),
-                        saved.getAthleteId(),
-                        saved.getCompetitionId(),
-                        saved.getRejectionReason(),
-                        Instant.now()
-                ));
+                return toRegistrationResponse(saved);
             }
 
-            return toRegistrationResponse(saved);
+            return rejectRegistration(saved, eligibilityResult.reason());
 
         } catch (EligibilityServiceUnavailableException ex) {
             log.error("Eligibility service unavailable for registration {}. Keeping status PENDING.", saved.getId());
@@ -194,6 +200,22 @@ public class CompetitionService {
                     saved.getId()
             );
         }
+    }
+
+    private RegistrationResponse rejectRegistration(Registration registration, String reason) {
+        registration.setStatus(RegistrationStatus.REJECTED);
+        registration.setRejectionReason(reason);
+        Registration saved = registrationRepository.save(registration);
+        log.info("Registration {} REJECTED with reason: {}", saved.getId(), reason);
+
+        eventPublisher.publishRegistrationRejected(new RegistrationRejectedEvent(
+                saved.getId(),
+                saved.getAthleteId(),
+                saved.getCompetitionId(),
+                saved.getRejectionReason(),
+                Instant.now()
+        ));
+        return toRegistrationResponse(saved);
     }
 
     @Transactional(readOnly = true)
