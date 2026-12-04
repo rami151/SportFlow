@@ -26,6 +26,10 @@ spring:
     username: ${RABBITMQ_DEFAULT_USER:guest}
     password: ${RABBITMQ_DEFAULT_PASS:guest}
 
+sportflow:
+  rabbitmq:
+    exchange: ${RABBITMQ_EXCHANGE:sportflow.events}
+
 grpc:
   client:
     eligibility-service:
