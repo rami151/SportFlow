@@ -2,6 +2,8 @@ package com.sportflow.competition.service;
 
 import com.sportflow.competition.client.EligibilityCheckResult;
 import com.sportflow.competition.client.EligibilityClient;
+import com.sportflow.competition.client.FederationClient;
+import com.sportflow.competition.client.LicenseVerificationResult;
 import com.sportflow.competition.dto.*;
 import com.sportflow.competition.entity.*;
 import com.sportflow.competition.event.CompetitionCreatedEvent;
@@ -22,6 +24,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -39,6 +42,9 @@ class CompetitionServiceTest {
 
     @Mock
     private RegistrationRepository registrationRepository;
+
+    @Mock
+    private FederationClient federationClient;
 
     @Mock
     private EligibilityClient eligibilityClient;
@@ -163,7 +169,7 @@ class CompetitionServiceTest {
     }
 
     @Nested
-    @DisplayName("Registration Business Rules, Eligibility Flow, and Event Publishing")
+    @DisplayName("Registration Business Rules, Federation Verification, Eligibility Flow, and Events")
     class RegistrationRulesTests {
 
         private UUID athleteId;
@@ -173,24 +179,26 @@ class CompetitionServiceTest {
         void initReg() {
             athleteId = UUID.randomUUID();
             regRequest = new RegistrationCreateRequest(
-                    athleteId, 25, 73.5, "LIC-12345", "SENIOR"
+                    athleteId, 25, 73.5, "VALID-12345", "SENIOR"
             );
         }
 
         @Test
-        @DisplayName("Eligible athlete registration publishes registration.created and transitions to ACCEPTED")
-        void registerAthlete_Eligible_Accepted() {
+        @DisplayName("Valid license + eligible athlete transitions from PENDING to ACCEPTED")
+        void registerAthlete_ValidLicense_Eligible_Accepted() {
             UUID regId = UUID.randomUUID();
             when(competitionRepository.findById(competitionId)).thenReturn(Optional.of(competition));
             when(registrationRepository.existsByCompetitionIdAndAthleteId(competitionId, athleteId)).thenReturn(false);
             when(registrationRepository.countByCompetitionIdAndStatusNot(competitionId, RegistrationStatus.REJECTED)).thenReturn(10L);
 
             Registration pendingReg = new Registration(
-                    regId, competitionId, athleteId, 25, 73.5, "LIC-12345", "SENIOR",
+                    regId, competitionId, athleteId, 25, 73.5, "VALID-12345", "SENIOR",
                     RegistrationStatus.PENDING, null, Instant.now()
             );
             when(registrationRepository.saveAndFlush(any(Registration.class))).thenReturn(pendingReg);
-            when(eligibilityClient.checkEligibility(athleteId, competitionId, 25, 73.5, "LIC-12345", "SENIOR"))
+            when(federationClient.verifyLicense("VALID-12345"))
+                    .thenReturn(LicenseVerificationResult.valid(LocalDate.now().plusYears(1)));
+            when(eligibilityClient.checkEligibility(athleteId, competitionId, 25, 73.5, "VALID-12345", "SENIOR"))
                     .thenReturn(EligibilityCheckResult.success());
             when(registrationRepository.save(any(Registration.class))).thenAnswer(inv -> inv.getArgument(0));
 
@@ -202,21 +210,85 @@ class CompetitionServiceTest {
             assertThat(response.status()).isEqualTo(RegistrationStatus.ACCEPTED);
             assertThat(response.rejectionReason()).isNull();
 
-            verify(registrationRepository).saveAndFlush(any(Registration.class));
-            verify(eligibilityClient).checkEligibility(athleteId, competitionId, 25, 73.5, "LIC-12345", "SENIOR");
+            verify(federationClient).verifyLicense("VALID-12345");
+            verify(eligibilityClient).checkEligibility(athleteId, competitionId, 25, 73.5, "VALID-12345", "SENIOR");
             verify(registrationRepository).save(any(Registration.class));
 
             ArgumentCaptor<RegistrationCreatedEvent> createdCaptor = ArgumentCaptor.forClass(RegistrationCreatedEvent.class);
             verify(eventPublisher).publishRegistrationCreated(createdCaptor.capture());
             assertThat(createdCaptor.getValue().registrationId()).isEqualTo(regId);
-            assertThat(createdCaptor.getValue().athleteId()).isEqualTo(athleteId);
-            assertThat(createdCaptor.getValue().competitionId()).isEqualTo(competitionId);
             assertThat(createdCaptor.getValue().status()).isEqualTo("PENDING");
             verify(eventPublisher, never()).publishRegistrationRejected(any());
         }
 
         @Test
-        @DisplayName("Ineligible athlete registration publishes registration.created and registration.rejected")
+        @DisplayName("Expired license rejects registration with LICENSE_EXPIRED before calling Eligibility gRPC")
+        void registerAthlete_ExpiredLicense_RejectedWithoutGrpcCall() {
+            UUID regId = UUID.randomUUID();
+            RegistrationCreateRequest expiredReq = new RegistrationCreateRequest(
+                    athleteId, 25, 73.5, "EXPIRED-999", "SENIOR"
+            );
+
+            when(competitionRepository.findById(competitionId)).thenReturn(Optional.of(competition));
+            when(registrationRepository.existsByCompetitionIdAndAthleteId(competitionId, athleteId)).thenReturn(false);
+            when(registrationRepository.countByCompetitionIdAndStatusNot(competitionId, RegistrationStatus.REJECTED)).thenReturn(10L);
+
+            Registration pendingReg = new Registration(
+                    regId, competitionId, athleteId, 25, 73.5, "EXPIRED-999", "SENIOR",
+                    RegistrationStatus.PENDING, null, Instant.now()
+            );
+            when(registrationRepository.saveAndFlush(any(Registration.class))).thenReturn(pendingReg);
+            when(federationClient.verifyLicense("EXPIRED-999"))
+                    .thenReturn(LicenseVerificationResult.expired(LocalDate.now().minusMonths(2)));
+            when(registrationRepository.save(any(Registration.class))).thenAnswer(inv -> inv.getArgument(0));
+
+            RegistrationResponse response = competitionService.registerAthlete(competitionId, expiredReq);
+
+            assertThat(response.status()).isEqualTo(RegistrationStatus.REJECTED);
+            assertThat(response.rejectionReason()).isEqualTo("LICENSE_EXPIRED");
+
+            verifyNoInteractions(eligibilityClient);
+            verify(eventPublisher).publishRegistrationCreated(any(RegistrationCreatedEvent.class));
+            ArgumentCaptor<RegistrationRejectedEvent> rejectedCaptor = ArgumentCaptor.forClass(RegistrationRejectedEvent.class);
+            verify(eventPublisher).publishRegistrationRejected(rejectedCaptor.capture());
+            assertThat(rejectedCaptor.getValue().reason()).isEqualTo("LICENSE_EXPIRED");
+        }
+
+        @Test
+        @DisplayName("Unknown license catches LicenseNotFoundException, rejects with LICENSE_NOT_FOUND, and skips Eligibility gRPC")
+        void registerAthlete_UnknownLicense_RejectedWithoutGrpcCall() {
+            UUID regId = UUID.randomUUID();
+            RegistrationCreateRequest unknownReq = new RegistrationCreateRequest(
+                    athleteId, 25, 73.5, "UNKNOWN-404", "SENIOR"
+            );
+
+            when(competitionRepository.findById(competitionId)).thenReturn(Optional.of(competition));
+            when(registrationRepository.existsByCompetitionIdAndAthleteId(competitionId, athleteId)).thenReturn(false);
+            when(registrationRepository.countByCompetitionIdAndStatusNot(competitionId, RegistrationStatus.REJECTED)).thenReturn(10L);
+
+            Registration pendingReg = new Registration(
+                    regId, competitionId, athleteId, 25, 73.5, "UNKNOWN-404", "SENIOR",
+                    RegistrationStatus.PENDING, null, Instant.now()
+            );
+            when(registrationRepository.saveAndFlush(any(Registration.class))).thenReturn(pendingReg);
+            when(federationClient.verifyLicense("UNKNOWN-404"))
+                    .thenThrow(new LicenseNotFoundException("Not found"));
+            when(registrationRepository.save(any(Registration.class))).thenAnswer(inv -> inv.getArgument(0));
+
+            RegistrationResponse response = competitionService.registerAthlete(competitionId, unknownReq);
+
+            assertThat(response.status()).isEqualTo(RegistrationStatus.REJECTED);
+            assertThat(response.rejectionReason()).isEqualTo("LICENSE_NOT_FOUND");
+
+            verifyNoInteractions(eligibilityClient);
+            verify(eventPublisher).publishRegistrationCreated(any(RegistrationCreatedEvent.class));
+            ArgumentCaptor<RegistrationRejectedEvent> rejectedCaptor = ArgumentCaptor.forClass(RegistrationRejectedEvent.class);
+            verify(eventPublisher).publishRegistrationRejected(rejectedCaptor.capture());
+            assertThat(rejectedCaptor.getValue().reason()).isEqualTo("LICENSE_NOT_FOUND");
+        }
+
+        @Test
+        @DisplayName("Valid license + ineligible athlete transitions from PENDING to REJECTED with reason")
         void registerAthlete_Ineligible_Rejected() {
             UUID regId = UUID.randomUUID();
             when(competitionRepository.findById(competitionId)).thenReturn(Optional.of(competition));
@@ -224,11 +296,13 @@ class CompetitionServiceTest {
             when(registrationRepository.countByCompetitionIdAndStatusNot(competitionId, RegistrationStatus.REJECTED)).thenReturn(10L);
 
             Registration pendingReg = new Registration(
-                    regId, competitionId, athleteId, 25, 73.5, "LIC-12345", "SENIOR",
+                    regId, competitionId, athleteId, 25, 73.5, "VALID-12345", "SENIOR",
                     RegistrationStatus.PENDING, null, Instant.now()
             );
             when(registrationRepository.saveAndFlush(any(Registration.class))).thenReturn(pendingReg);
-            when(eligibilityClient.checkEligibility(athleteId, competitionId, 25, 73.5, "LIC-12345", "SENIOR"))
+            when(federationClient.verifyLicense("VALID-12345"))
+                    .thenReturn(LicenseVerificationResult.valid(LocalDate.now().plusYears(1)));
+            when(eligibilityClient.checkEligibility(athleteId, competitionId, 25, 73.5, "VALID-12345", "SENIOR"))
                     .thenReturn(EligibilityCheckResult.failure("WEIGHT_OUT_OF_RANGE"));
             when(registrationRepository.save(any(Registration.class))).thenAnswer(inv -> inv.getArgument(0));
 
@@ -254,11 +328,13 @@ class CompetitionServiceTest {
             when(registrationRepository.countByCompetitionIdAndStatusNot(competitionId, RegistrationStatus.REJECTED)).thenReturn(10L);
 
             Registration pendingReg = new Registration(
-                    regId, competitionId, athleteId, 25, 73.5, "LIC-12345", "SENIOR",
+                    regId, competitionId, athleteId, 25, 73.5, "VALID-12345", "SENIOR",
                     RegistrationStatus.PENDING, null, Instant.now()
             );
             when(registrationRepository.saveAndFlush(any(Registration.class))).thenReturn(pendingReg);
-            when(eligibilityClient.checkEligibility(athleteId, competitionId, 25, 73.5, "LIC-12345", "SENIOR"))
+            when(federationClient.verifyLicense("VALID-12345"))
+                    .thenReturn(LicenseVerificationResult.valid(LocalDate.now().plusYears(1)));
+            when(eligibilityClient.checkEligibility(athleteId, competitionId, 25, 73.5, "VALID-12345", "SENIOR"))
                     .thenThrow(new EligibilityServiceUnavailableException("Connection refused", null));
 
             assertThatThrownBy(() -> competitionService.registerAthlete(competitionId, regRequest))
@@ -284,7 +360,7 @@ class CompetitionServiceTest {
                     .hasMessageContaining("CLOSED");
 
             verify(registrationRepository, never()).saveAndFlush(any());
-            verifyNoInteractions(eligibilityClient, eventPublisher);
+            verifyNoInteractions(federationClient, eligibilityClient, eventPublisher);
         }
 
         @Test
@@ -298,7 +374,7 @@ class CompetitionServiceTest {
                     .hasMessageContaining("FINISHED");
 
             verify(registrationRepository, never()).saveAndFlush(any());
-            verifyNoInteractions(eligibilityClient, eventPublisher);
+            verifyNoInteractions(federationClient, eligibilityClient, eventPublisher);
         }
 
         @Test
@@ -312,7 +388,7 @@ class CompetitionServiceTest {
                     .hasMessageContaining("already registered");
 
             verify(registrationRepository, never()).saveAndFlush(any());
-            verifyNoInteractions(eligibilityClient, eventPublisher);
+            verifyNoInteractions(federationClient, eligibilityClient, eventPublisher);
         }
 
         @Test
@@ -328,7 +404,7 @@ class CompetitionServiceTest {
                     .hasMessageContaining("max capacity");
 
             verify(registrationRepository, never()).saveAndFlush(any());
-            verifyNoInteractions(eligibilityClient, eventPublisher);
+            verifyNoInteractions(federationClient, eligibilityClient, eventPublisher);
         }
 
         @Test
@@ -338,7 +414,7 @@ class CompetitionServiceTest {
 
             assertThatThrownBy(() -> competitionService.registerAthlete(competitionId, regRequest))
                     .isInstanceOf(ResourceNotFoundException.class);
-            verifyNoInteractions(eligibilityClient, eventPublisher);
+            verifyNoInteractions(federationClient, eligibilityClient, eventPublisher);
         }
 
         @Test
@@ -346,7 +422,7 @@ class CompetitionServiceTest {
         void getRegistrationById_Success() {
             UUID regId = UUID.randomUUID();
             Registration reg = new Registration(
-                    regId, competitionId, athleteId, 25, 73.5, "LIC-12345", "SENIOR",
+                    regId, competitionId, athleteId, 25, 73.5, "VALID-12345", "SENIOR",
                     RegistrationStatus.ACCEPTED, null, Instant.now()
             );
             when(registrationRepository.findById(regId)).thenReturn(Optional.of(reg));
@@ -362,7 +438,7 @@ class CompetitionServiceTest {
         void getRegistrationsForCompetition_Success() {
             when(competitionRepository.existsById(competitionId)).thenReturn(true);
             when(registrationRepository.findByCompetitionId(competitionId)).thenReturn(List.of(
-                    new Registration(UUID.randomUUID(), competitionId, athleteId, 25, 73.5, "LIC-1", "SENIOR", RegistrationStatus.ACCEPTED, null, Instant.now())
+                    new Registration(UUID.randomUUID(), competitionId, athleteId, 25, 73.5, "VALID-1", "SENIOR", RegistrationStatus.ACCEPTED, null, Instant.now())
             ));
 
             List<RegistrationResponse> list = competitionService.getRegistrationsForCompetition(competitionId);

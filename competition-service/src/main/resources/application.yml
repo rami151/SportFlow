@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: competition-service
+  profiles:
+    default: mock
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:competitions_db}
     username: ${POSTGRES_USER:postgres}
@@ -29,6 +31,10 @@ spring:
 sportflow:
   rabbitmq:
     exchange: ${RABBITMQ_EXCHANGE:sportflow.events}
+
+federation:
+  soap:
+    url: ${FEDERATION_SOAP_URL:http://localhost:8085/ws}
 
 grpc:
   client:
