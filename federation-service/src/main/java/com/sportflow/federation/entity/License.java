@@ -1,4 +1,4 @@
-package main.java.com.sportflow.federation.entity;
+package com.sportflow.federation.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
@@ -27,6 +27,10 @@ public class License {
         this.licenseNumber = licenseNumber;
         this.athleteName = athleteName;
         this.expirationDate = expirationDate;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getLicenseNumber() {
