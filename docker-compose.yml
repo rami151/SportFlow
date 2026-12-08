@@ -36,6 +36,108 @@ services:
       timeout: 5s
       retries: 5
 
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    container_name: sportflow-user-service
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      PORT: 8081
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: users_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      JWT_SECRET: ${JWT_SECRET:-SportFlowDefaultDevJwtSecretKeyMustBeAtLeast32BytesLong2026}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  club-service:
+    build:
+      context: .
+      dockerfile: club-service/Dockerfile
+    container_name: sportflow-club-service
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      PORT: 8082
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: clubs_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  athlete-service:
+    build:
+      context: .
+      dockerfile: athlete-service/Dockerfile
+    container_name: sportflow-athlete-service
+    restart: unless-stopped
+    ports:
+      - "8083:8083"
+    environment:
+      PORT: 8083
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: athletes_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  federation-service:
+    build:
+      context: .
+      dockerfile: federation-service/Dockerfile
+    container_name: sportflow-federation-service
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    environment:
+      PORT: 8085
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: federation_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8085/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
   eligibility-service:
     build:
       context: .
@@ -65,7 +167,7 @@ services:
       - "8084:8084"
     environment:
       PORT: 8084
-      SPRING_PROFILES_ACTIVE: ${COMPETITION_PROFILE:-mock}
+      SPRING_PROFILES_ACTIVE: ${COMPETITION_PROFILE:-real}
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       POSTGRES_DB: competitions_db
@@ -85,6 +187,8 @@ services:
       rabbitmq:
         condition: service_healthy
       eligibility-service:
+        condition: service_healthy
+      federation-service:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health | grep -q UP || exit 1"]
@@ -157,6 +261,47 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8088/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: sportflow-api-gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      USER_SERVICE_URL: http://user-service:8081
+      CLUB_SERVICE_URL: http://club-service:8082
+      ATHLETE_SERVICE_URL: http://athlete-service:8083
+      COMPETITION_SERVICE_URL: http://competition-service:8084
+      FEDERATION_SERVICE_URL: http://federation-service:8085
+      LIVE_SERVICE_URL: http://live-service:8087
+      NOTIFICATION_STATS_SERVICE_URL: http://notification-stats-service:8088
+      JWT_SECRET: ${JWT_SECRET:-SportFlowDefaultDevJwtSecretKeyMustBeAtLeast32BytesLong2026}
+      GATEWAY_JWT_ENABLED: ${GATEWAY_JWT_ENABLED:-true}
+    depends_on:
+      user-service:
+        condition: service_healthy
+      club-service:
+        condition: service_healthy
+      athlete-service:
+        condition: service_healthy
+      competition-service:
+        condition: service_healthy
+      federation-service:
+        condition: service_healthy
+      live-service:
+        condition: service_healthy
+      notification-stats-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
