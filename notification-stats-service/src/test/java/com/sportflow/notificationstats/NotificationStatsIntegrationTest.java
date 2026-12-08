@@ -186,6 +186,7 @@ class NotificationStatsIntegrationTest {
                 .withBody(jsonBody.getBytes(StandardCharsets.UTF_8))
                 .setContentType(MessageProperties.CONTENT_TYPE_JSON)
                 .setContentEncoding("UTF-8")
+                .setHeader("__TypeId__", "com.sportflow.external.producer.SomeEvent")
                 .build();
         rabbitTemplate.send("sportflow.events", routingKey, message);
     }
