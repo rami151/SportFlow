@@ -1,0 +1,59 @@
+:root {
+  /* Swiss Olympic Timing Ledger palette */
+  --bg-ground: #F7F8F7;
+  --bg-rail: #ECEFED;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F4F2;
+  --bg-hover: #E7EBE8;
+
+  --ink-primary: #111615;
+  --ink-secondary: #3D4742;
+  --ink-muted: #4A544F;
+  --ink-on-dark: #FFFFFF;
+
+  --border-hairline: #D5DBD7;
+  --border-row: #E8ECE9;
+  --border-ledger: #111615;
+
+  --accent: #C83E2B;
+  --accent-hover: #A83222;
+  --accent-soft: #FCECE9;
+
+  --status-ok-bg: #E6F4EC;
+  --status-ok-ink: #0B6B3A;
+  --status-warn-bg: #FEF3C7;
+  --status-warn-ink: #92400E;
+  --status-err-bg: #FCE8E6;
+  --status-err-ink: #A6261B;
+  --status-neutral-bg: #ECEFED;
+  --status-neutral-ink: #3D4742;
+
+  /* Fixed rem scale (1.125-1.2 ratio) */
+  --font-sans: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-score: 2rem;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  --rail-width: 228px;
+  --topbar-height: 64px;
+  --shadow-drawer: -4px 0 18px rgba(17, 22, 21, 0.08);
+  --ease-ui: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
