@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "competition-service-sportflow-api",
     "name": "SportFlow - Competition Service",
-    "description": "Postman collection for SportFlow Competition & Registration REST API (Phase 2 - Task 2)",
+    "description": "Postman collection for SportFlow Competition & Registration REST API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -93,7 +93,7 @@
       "name": "Registrations",
       "item": [
         {
-          "name": "Register Athlete for Competition",
+          "name": "Register Athlete - Valid (ACCEPTED)",
           "request": {
             "method": "POST",
             "header": [
@@ -104,7 +104,70 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"athleteId\": \"a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d\",\n  \"athleteAge\": 24,\n  \"athleteWeight\": 73.0,\n  \"licenseNumber\": \"LIC-TUN-2026-001\",\n  \"category\": \"SENIOR\"\n}"
+              "raw": "{\n  \"athleteId\": \"11111111-1111-1111-1111-111111111111\",\n  \"athleteAge\": 24,\n  \"athleteWeight\": 73.0,\n  \"licenseNumber\": \"VALID-TUN-2026-001\",\n  \"category\": \"SENIOR\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/competitions/{{competitionId}}/registrations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "competitions", "{{competitionId}}", "registrations"]
+            }
+          }
+        },
+        {
+          "name": "Register Athlete - Expired License (REJECTED: LICENSE_EXPIRED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athleteId\": \"22222222-2222-2222-2222-222222222222\",\n  \"athleteAge\": 24,\n  \"athleteWeight\": 73.0,\n  \"licenseNumber\": \"EXPIRED-001\",\n  \"category\": \"SENIOR\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/competitions/{{competitionId}}/registrations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "competitions", "{{competitionId}}", "registrations"]
+            }
+          }
+        },
+        {
+          "name": "Register Athlete - Unknown License (REJECTED: LICENSE_NOT_FOUND)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athleteId\": \"33333333-3333-3333-3333-333333333333\",\n  \"athleteAge\": 24,\n  \"athleteWeight\": 73.0,\n  \"licenseNumber\": \"UNKNOWN-001\",\n  \"category\": \"SENIOR\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/competitions/{{competitionId}}/registrations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "competitions", "{{competitionId}}", "registrations"]
+            }
+          }
+        },
+        {
+          "name": "Register Athlete - Ineligible Category Mismatch (REJECTED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athleteId\": \"44444444-4444-4444-4444-444444444444\",\n  \"athleteAge\": 16,\n  \"athleteWeight\": 60.0,\n  \"licenseNumber\": \"VALID-TUN-2026-002\",\n  \"category\": \"SENIOR\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/competitions/{{competitionId}}/registrations",
@@ -138,6 +201,18 @@
           }
         }
       ]
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/actuator/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["actuator", "health"]
+        }
+      }
     }
   ],
   "variable": [

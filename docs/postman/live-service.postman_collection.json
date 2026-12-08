@@ -1,0 +1,129 @@
+{
+  "info": {
+    "_postman_id": "live-service-sportflow-api",
+    "name": "SportFlow - Live Service",
+    "description": "Postman collection for SportFlow Live Competition REST event producers and history",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Start Match",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"athleteA\": \"Malek Jaziri\",\n  \"athleteB\": \"Ons Jabeur\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/live/{{competitionId}}/start",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "{{competitionId}}", "start"]
+        }
+      }
+    },
+    {
+      "name": "Update Score",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"athleteA\": \"Malek Jaziri\",\n  \"athleteB\": \"Ons Jabeur\",\n  \"scoreA\": 1,\n  \"scoreB\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/live/{{competitionId}}/score",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "{{competitionId}}", "score"]
+        }
+      }
+    },
+    {
+      "name": "End Match",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"athleteA\": \"Malek Jaziri\",\n  \"athleteB\": \"Ons Jabeur\",\n  \"scoreA\": 2,\n  \"scoreB\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/live/{{competitionId}}/end",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "{{competitionId}}", "end"]
+        }
+      }
+    },
+    {
+      "name": "Get Match Event History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/live/{{competitionId}}/history",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "{{competitionId}}", "history"]
+        }
+      }
+    },
+    {
+      "name": "Trigger Async Match Simulation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/live/{{competitionId}}/simulate?athleteA=Alice&athleteB=Bob",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "{{competitionId}}", "simulate"],
+          "query": [
+            {
+              "key": "athleteA",
+              "value": "Alice"
+            },
+            {
+              "key": "athleteB",
+              "value": "Bob"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/actuator/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["actuator", "health"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8087"
+    },
+    {
+      "key": "competitionId",
+      "value": "comp-1"
+    }
+  ]
+}
