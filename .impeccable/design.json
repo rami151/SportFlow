@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T16:57:45Z",
+  "title": "Design System: SportFlow",
+  "extensions": {
+    "colorMeta": {
+      "timing-vermilion": {
+        "role": "primary",
+        "displayName": "Timing Vermilion",
+        "canonical": "#C83E2B",
+        "tonalRamp": [
+          "oklch(22% 0.06 28)",
+          "oklch(34% 0.11 28)",
+          "oklch(46% 0.15 28)",
+          "oklch(55% 0.17 28)",
+          "oklch(65% 0.14 28)",
+          "oklch(76% 0.09 28)",
+          "oklch(87% 0.05 28)",
+          "oklch(95% 0.02 28)"
+        ]
+      },
+      "vermilion-deep": {
+        "role": "primary",
+        "displayName": "Vermilion Deep",
+        "canonical": "#A83222",
+        "tonalRamp": [
+          "oklch(20% 0.06 28)",
+          "oklch(31% 0.11 28)",
+          "oklch(42% 0.15 28)",
+          "oklch(49% 0.16 28)",
+          "oklch(61% 0.13 28)",
+          "oklch(73% 0.09 28)",
+          "oklch(85% 0.05 28)",
+          "oklch(94% 0.02 28)"
+        ]
+      },
+      "vermilion-tint": {
+        "role": "primary",
+        "displayName": "Vermilion Tint",
+        "canonical": "#FCECE9",
+        "tonalRamp": [
+          "oklch(24% 0.04 28)",
+          "oklch(36% 0.07 28)",
+          "oklch(49% 0.10 28)",
+          "oklch(62% 0.10 28)",
+          "oklch(74% 0.08 28)",
+          "oklch(85% 0.05 28)",
+          "oklch(92% 0.03 28)",
+          "oklch(95% 0.02 28)"
+        ]
+      },
+      "verified-emerald": {
+        "role": "secondary",
+        "displayName": "Verified Emerald",
+        "canonical": "#0B6B3A",
+        "tonalRamp": [
+          "oklch(20% 0.05 155)",
+          "oklch(32% 0.09 155)",
+          "oklch(44% 0.12 155)",
+          "oklch(55% 0.12 155)",
+          "oklch(67% 0.09 155)",
+          "oklch(79% 0.06 155)",
+          "oklch(89% 0.03 155)",
+          "oklch(95% 0.015 155)"
+        ]
+      },
+      "verified-mint": {
+        "role": "secondary",
+        "displayName": "Verified Mint",
+        "canonical": "#E6F4EC",
+        "tonalRamp": [
+          "oklch(22% 0.04 155)",
+          "oklch(34% 0.07 155)",
+          "oklch(47% 0.09 155)",
+          "oklch(60% 0.08 155)",
+          "oklch(73% 0.06 155)",
+          "oklch(84% 0.04 155)",
+          "oklch(91% 0.025 155)",
+          "oklch(96% 0.015 155)"
+        ]
+      },
+      "pending-amber": {
+        "role": "secondary",
+        "displayName": "Pending Amber",
+        "canonical": "#92400E",
+        "tonalRamp": [
+          "oklch(22% 0.05 62)",
+          "oklch(35% 0.09 62)",
+          "oklch(46% 0.12 62)",
+          "oklch(58% 0.13 62)",
+          "oklch(70% 0.11 62)",
+          "oklch(82% 0.08 62)",
+          "oklch(91% 0.05 62)",
+          "oklch(96% 0.02 62)"
+        ]
+      },
+      "pending-cream": {
+        "role": "secondary",
+        "displayName": "Pending Cream",
+        "canonical": "#FEF3C7",
+        "tonalRamp": [
+          "oklch(24% 0.04 90)",
+          "oklch(37% 0.07 90)",
+          "oklch(50% 0.10 90)",
+          "oklch(64% 0.10 90)",
+          "oklch(76% 0.09 90)",
+          "oklch(87% 0.08 90)",
+          "oklch(93% 0.06 90)",
+          "oklch(97% 0.03 90)"
+        ]
+      },
+      "rejected-crimson": {
+        "role": "secondary",
+        "displayName": "Rejected Crimson",
+        "canonical": "#A6261B",
+        "tonalRamp": [
+          "oklch(20% 0.06 26)",
+          "oklch(32% 0.11 26)",
+          "oklch(44% 0.15 26)",
+          "oklch(54% 0.16 26)",
+          "oklch(66% 0.13 26)",
+          "oklch(78% 0.08 26)",
+          "oklch(89% 0.04 26)",
+          "oklch(95% 0.02 26)"
+        ]
+      },
+      "rejected-blush": {
+        "role": "secondary",
+        "displayName": "Rejected Blush",
+        "canonical": "#FCE8E6",
+        "tonalRamp": [
+          "oklch(23% 0.04 26)",
+          "oklch(36% 0.07 26)",
+          "oklch(49% 0.09 26)",
+          "oklch(62% 0.09 26)",
+          "oklch(74% 0.07 26)",
+          "oklch(85% 0.05 26)",
+          "oklch(92% 0.03 26)",
+          "oklch(96% 0.015 26)"
+        ]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#111615",
+        "tonalRamp": [
+          "oklch(16% 0.008 165)",
+          "oklch(26% 0.010 165)",
+          "oklch(38% 0.012 165)",
+          "oklch(51% 0.012 165)",
+          "oklch(64% 0.010 165)",
+          "oklch(77% 0.008 165)",
+          "oklch(88% 0.006 165)",
+          "oklch(96% 0.004 165)"
+        ]
+      },
+      "pine-slate": {
+        "role": "neutral",
+        "displayName": "Pine Slate",
+        "canonical": "#3D4742",
+        "tonalRamp": [
+          "oklch(18% 0.008 160)",
+          "oklch(29% 0.012 160)",
+          "oklch(39% 0.014 160)",
+          "oklch(52% 0.014 160)",
+          "oklch(65% 0.011 160)",
+          "oklch(78% 0.009 160)",
+          "oklch(89% 0.006 160)",
+          "oklch(96% 0.004 160)"
+        ]
+      },
+      "ash-slate": {
+        "role": "neutral",
+        "displayName": "Ash Slate",
+        "canonical": "#4A544F",
+        "tonalRamp": [
+          "oklch(18% 0.007 160)",
+          "oklch(30% 0.010 160)",
+          "oklch(43% 0.012 160)",
+          "oklch(56% 0.012 160)",
+          "oklch(68% 0.010 160)",
+          "oklch(80% 0.008 160)",
+          "oklch(90% 0.005 160)",
+          "oklch(96% 0.003 160)"
+        ]
+      },
+      "hairline-stone": {
+        "role": "neutral",
+        "displayName": "Hairline Stone",
+        "canonical": "#D5DBD7",
+        "tonalRamp": [
+          "oklch(19% 0.006 155)",
+          "oklch(31% 0.008 155)",
+          "oklch(44% 0.009 155)",
+          "oklch(58% 0.009 155)",
+          "oklch(71% 0.008 155)",
+          "oklch(83% 0.007 155)",
+          "oklch(89% 0.006 155)",
+          "oklch(96% 0.003 155)"
+        ]
+      },
+      "row-rule": {
+        "role": "neutral",
+        "displayName": "Row Rule",
+        "canonical": "#E8ECE9",
+        "tonalRamp": [
+          "oklch(19% 0.005 155)",
+          "oklch(31% 0.007 155)",
+          "oklch(44% 0.008 155)",
+          "oklch(58% 0.008 155)",
+          "oklch(72% 0.007 155)",
+          "oklch(84% 0.006 155)",
+          "oklch(92% 0.005 155)",
+          "oklch(97% 0.003 155)"
+        ]
+      },
+      "rail-hover": {
+        "role": "neutral",
+        "displayName": "Rail Hover",
+        "canonical": "#E7EBE8",
+        "tonalRamp": [
+          "oklch(19% 0.005 155)",
+          "oklch(31% 0.007 155)",
+          "oklch(44% 0.008 155)",
+          "oklch(58% 0.008 155)",
+          "oklch(71% 0.007 155)",
+          "oklch(84% 0.006 155)",
+          "oklch(93% 0.005 155)",
+          "oklch(97% 0.003 155)"
+        ]
+      },
+      "mineral-graphite": {
+        "role": "neutral",
+        "displayName": "Mineral Graphite",
+        "canonical": "#ECEFED",
+        "tonalRamp": [
+          "oklch(19% 0.005 155)",
+          "oklch(32% 0.007 155)",
+          "oklch(45% 0.008 155)",
+          "oklch(59% 0.008 155)",
+          "oklch(73% 0.007 155)",
+          "oklch(85% 0.006 155)",
+          "oklch(94% 0.005 155)",
+          "oklch(98% 0.002 155)"
+        ]
+      },
+      "slate-mist": {
+        "role": "neutral",
+        "displayName": "Slate Mist",
+        "canonical": "#F2F4F2",
+        "tonalRamp": [
+          "oklch(19% 0.004 155)",
+          "oklch(32% 0.006 155)",
+          "oklch(46% 0.007 155)",
+          "oklch(60% 0.007 155)",
+          "oklch(74% 0.006 155)",
+          "oklch(86% 0.005 155)",
+          "oklch(95% 0.004 155)",
+          "oklch(98% 0.002 155)"
+        ]
+      },
+      "daylight-chalk": {
+        "role": "neutral",
+        "displayName": "Daylight Chalk",
+        "canonical": "#F7F8F7",
+        "tonalRamp": [
+          "oklch(20% 0.004 155)",
+          "oklch(33% 0.005 155)",
+          "oklch(47% 0.006 155)",
+          "oklch(61% 0.006 155)",
+          "oklch(75% 0.005 155)",
+          "oklch(87% 0.004 155)",
+          "oklch(95% 0.003 155)",
+          "oklch(98% 0.002 155)"
+        ]
+      },
+      "ledger-white": {
+        "role": "neutral",
+        "displayName": "Ledger White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(20% 0 0)",
+          "oklch(34% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0 0)",
+          "oklch(95% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display / Scoreboard",
+        "purpose": "Large live match score numerals in .scoreboard (--text-score)."
+      },
+      "headline": {
+        "displayName": "Headline / Ledger Metric",
+        "purpose": "Primary aggregate counters inside .ledger-strip cells (--text-xl)."
+      },
+      "title": {
+        "displayName": "Title / Topbar & Brand",
+        "purpose": "Page headings (.topbar-title), auth sheet headings, and SportFlow rail mark (--text-lg)."
+      },
+      "athlete": {
+        "displayName": "Athlete Name",
+        "purpose": "Competitor names flanking the live match scoreboard (--text-md)."
+      },
+      "sheet-title": {
+        "displayName": "Sheet Title",
+        "purpose": "Card/sheet section titles, drawer header titles, and empty state titles (--text-base)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Document root base font size (16px)."
+      },
+      "body-compact": {
+        "displayName": "Body Compact / Controls",
+        "purpose": "Table cells, navigation links, inputs, buttons, and alert messages (--text-sm)."
+      },
+      "label": {
+        "displayName": "Label / Metadata",
+        "purpose": "Table headers, field labels, hints, badges, small buttons, and stat labels (--text-xs)."
+      },
+      "mono": {
+        "displayName": "Monospace Telemetry",
+        "purpose": "UUIDs, federation licenses, category slugs, routing keys, and UTC timestamps (.mono)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-drawer",
+        "value": "-4px 0 18px rgba(17, 22, 21, 0.08)",
+        "purpose": "Left-edge shadow cast exclusively by the slide-over CRUD drawer panel (--shadow-drawer)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "160ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Default transition timing for buttons, rail links, inputs, and mobile drawer slides (--ease-ui)."
+      },
+      {
+        "name": "drawerIn",
+        "value": "translateX(16px) to translateX(0), opacity 0.7 to 1 over var(--ease-ui)",
+        "purpose": "Horizontal entrance animation for right-edge Drawer panels."
+      },
+      {
+        "name": "pulseLoad",
+        "value": "1.2s ease-in-out infinite",
+        "purpose": "Horizontal shimmer across loading .skeleton bars."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1040px"
+      },
+      {
+        "name": "mobile",
+        "value": "820px"
+      },
+      {
+        "name": "mobile-table",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Timing Vermilion CTA reserved for primary create, start, and submit actions.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-primary\">New Competition</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; min-height: 36px; border-radius: var(--radius-md, 4px); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.875rem); font-weight: 500; cursor: pointer; border: 1px solid var(--border-hairline, #D5DBD7); background: var(--bg-surface, #FFFFFF); color: var(--ink-primary, #111615); transition: background-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)), border-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)), color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)); } .ds-btn-primary { background: var(--accent, #C83E2B); border-color: var(--accent, #C83E2B); color: var(--ink-on-dark, #FFFFFF); font-weight: 600; } .ds-btn-primary:hover:not(:disabled) { background: var(--accent-hover, #A83222); border-color: var(--accent-hover, #A83222); } .ds-btn-primary:active:not(:disabled) { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #C83E2B); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.52; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary & Ink Buttons",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default hairline action button alongside solid Charcoal Ink active-state toggle.",
+      "html": "<div class=\"ds-btn-group\"><button type=\"button\" class=\"ds-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></svg><span>Refresh</span></button><button type=\"button\" class=\"ds-btn ds-btn-ink\">Polling 2s: On</button></div>",
+      "css": ".ds-btn-group { display: inline-flex; align-items: center; gap: 8px; } .ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; min-height: 36px; border-radius: var(--radius-md, 4px); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.875rem); font-weight: 500; cursor: pointer; border: 1px solid var(--border-hairline, #D5DBD7); background: var(--bg-surface, #FFFFFF); color: var(--ink-primary, #111615); transition: background-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)), border-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)), color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)); } .ds-btn:hover:not(:disabled) { background: var(--bg-subtle, #F2F4F2); border-color: var(--ink-muted, #4A544F); } .ds-btn:active:not(:disabled) { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--accent, #C83E2B); outline-offset: 2px; } .ds-btn-ink { background: var(--ink-primary, #111615); border-color: var(--ink-primary, #111615); color: var(--ink-on-dark, #FFFFFF); font-weight: 600; } .ds-btn-ink:hover:not(:disabled) { background: var(--ink-secondary, #3D4742); border-color: var(--ink-secondary, #3D4742); color: var(--ink-on-dark, #FFFFFF); }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Outlined crimson control for terminating matches or deleting records.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/></svg><span>End Match &amp; Publish Result</span></button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; min-height: 36px; border-radius: var(--radius-md, 4px); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-sm, 0.875rem); font-weight: 500; cursor: pointer; background: var(--bg-surface, #FFFFFF); border: 1px solid #E2B3AD; color: var(--status-err-ink, #A6261B); transition: background-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)), border-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)); } .ds-btn-danger:hover:not(:disabled) { background: var(--status-err-bg, #FCE8E6); border-color: var(--status-err-ink, #A6261B); } .ds-btn-danger:active:not(:disabled) { transform: translateY(1px); } .ds-btn-danger:focus-visible { outline: 2px solid var(--accent, #C83E2B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-ok",
+      "description": "Semantic verification and match-state pills mapped directly from backend status strings, with live indicator dot.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-badge-ok\">OPEN</span><span class=\"ds-badge ds-badge-warn\">PENDING</span><span class=\"ds-badge ds-badge-err\">REJECTED</span><span class=\"ds-badge ds-badge-neutral\">FINISHED</span><span class=\"ds-badge ds-badge-live\"><span class=\"ds-live-dot\" aria-hidden=\"true\"></span><span>LIVE</span></span></div>",
+      "css": ".ds-badge-row { display: inline-flex; flex-wrap: wrap; gap: 8px; } .ds-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: var(--radius-sm, 3px); font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: var(--text-xs, 0.75rem); font-weight: 600; line-height: 1.4; white-space: nowrap; } .ds-badge-ok { background: var(--status-ok-bg, #E6F4EC); color: var(--status-ok-ink, #0B6B3A); } .ds-badge-warn { background: var(--status-warn-bg, #FEF3C7); color: var(--status-warn-ink, #92400E); } .ds-badge-err { background: var(--status-err-bg, #FCE8E6); color: var(--status-err-ink, #A6261B); } .ds-badge-neutral { background: var(--status-neutral-bg, #ECEFED); color: var(--status-neutral-ink, #3D4742); } .ds-badge-live { background: var(--accent-soft, #FCECE9); color: var(--accent-hover, #A83222); } .ds-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #C83E2B); display: inline-block; flex-shrink: 0; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-default",
+      "description": "Single-border operational form field with compact label and hint stack.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Federation License ID</span><input class=\"ds-input ds-mono\" type=\"text\" value=\"LIC-1001\" placeholder=\"LIC-1001\" /><span class=\"ds-field-hint\">Verified synchronously against federation-service SOAP.</span></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-field-label { font-size: var(--text-xs, 0.75rem); font-weight: 600; color: var(--ink-secondary, #3D4742); } .ds-field-hint { font-size: var(--text-xs, 0.75rem); color: var(--ink-muted, #4A544F); } .ds-input { width: 100%; min-height: 38px; padding: 7px 11px; background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border-hairline, #D5DBD7); border-radius: var(--radius-md, 4px); font-size: var(--text-sm, 0.875rem); color: var(--ink-primary, #111615); transition: border-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)); } .ds-mono { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.8125rem; } .ds-input:hover { border-color: var(--ink-muted, #4A544F); } .ds-input:focus { border-color: var(--ink-primary, #111615); } .ds-input:focus:not(:focus-visible) { outline: none; } .ds-input:focus-visible { outline: 2px solid var(--accent, #C83E2B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Rail",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Mineral graphite sidebar rail with Charcoal Ink active item and vermilion unread counter.",
+      "html": "<aside class=\"ds-rail\"><a href=\"#\" class=\"ds-rail-brand\"><span class=\"ds-rail-brand-name\">SportFlow</span><span class=\"ds-rail-brand-dot\" aria-hidden=\"true\"></span></a><nav class=\"ds-rail-nav\"><a href=\"#\" class=\"ds-rail-link ds-active\"><span class=\"ds-rail-link-inner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg><span>Overview</span></span></a><a href=\"#\" class=\"ds-rail-link\"><span class=\"ds-rail-link-inner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/></svg><span>Notifications</span></span><span class=\"ds-rail-count\">2</span></a></nav></aside>",
+      "css": ".ds-rail { width: var(--rail-width, 228px); background: var(--bg-rail, #ECEFED); border-right: 1px solid var(--border-hairline, #D5DBD7); padding: var(--space-6, 24px) var(--space-4, 16px); display: flex; flex-direction: column; gap: var(--space-4, 16px); font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-rail-brand { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-4, 16px); border-bottom: 2px solid var(--border-ledger, #111615); text-decoration: none; color: var(--ink-primary, #111615); } .ds-rail-brand-name { font-size: var(--text-lg, 1.25rem); font-weight: 700; letter-spacing: -0.02em; } .ds-rail-brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #C83E2B); flex-shrink: 0; } .ds-rail-nav { display: flex; flex-direction: column; gap: 4px; } .ds-rail-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: var(--radius-md, 4px); color: var(--ink-secondary, #3D4742); text-decoration: none; font-size: var(--text-sm, 0.875rem); font-weight: 500; transition: background-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)), color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)); } .ds-rail-link-inner { display: flex; align-items: center; gap: 9px; } .ds-rail-link:hover { background: var(--bg-hover, #E7EBE8); color: var(--ink-primary, #111615); } .ds-rail-link.ds-active, .ds-rail-link.ds-active:hover { background: var(--ink-primary, #111615); color: var(--ink-on-dark, #FFFFFF); } .ds-rail-link:focus-visible { outline: 2px solid var(--accent, #C83E2B); outline-offset: 2px; } .ds-rail-count { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: var(--text-xs, 0.75rem); font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: var(--radius-sm, 3px); background: var(--accent, #C83E2B); color: var(--ink-on-dark, #FFFFFF); }"
+    },
+    {
+      "name": "Ledger Stats Strip",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Four-column top-ruled KPI strip with hairline vertical cell dividers and tabular numerals.",
+      "html": "<section class=\"ds-ledger-strip\"><div class=\"ds-ledger-cell\"><div class=\"ds-ledger-label\">Competitions Created</div><div class=\"ds-ledger-value\">14</div></div><div class=\"ds-ledger-cell\"><div class=\"ds-ledger-label\">Registrations Created</div><div class=\"ds-ledger-value\">128</div></div><div class=\"ds-ledger-cell\"><div class=\"ds-ledger-label\">Rejected Checks</div><div class=\"ds-ledger-value\">19</div></div><div class=\"ds-ledger-cell\"><div class=\"ds-ledger-label\">Matches Finished</div><div class=\"ds-ledger-value\">42</div></div></section>",
+      "css": ".ds-ledger-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--border-ledger, #111615); border-right: 1px solid var(--border-hairline, #D5DBD7); border-bottom: 1px solid var(--border-hairline, #D5DBD7); border-left: 1px solid var(--border-hairline, #D5DBD7); background: var(--bg-surface, #FFFFFF); font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-ledger-cell { padding: var(--space-4, 16px) var(--space-5, 20px); border-right: 1px solid var(--border-row, #E8ECE9); } .ds-ledger-cell:last-child { border-right: none; } .ds-ledger-label { font-size: var(--text-xs, 0.75rem); font-weight: 500; color: var(--ink-muted, #4A544F); margin-bottom: 4px; } .ds-ledger-value { font-size: var(--text-xl, 1.5rem); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--ink-primary, #111615); }"
+    },
+    {
+      "name": "Data Ledger Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Square architectural table sheet topped by a 2px ink rule, hairline data rows, and <=720px stacked mobile rows.",
+      "html": "<section class=\"ds-sheet\"><div class=\"ds-sheet-header\"><h2 class=\"ds-sheet-title\">Competitions Ledger</h2><span class=\"ds-sheet-meta\">2 total</span></div><table class=\"ds-ledger-table\"><thead><tr><th>Competition</th><th>Category</th><th>Count</th><th>State</th></tr></thead><tbody><tr><td class=\"ds-td-primary\"><strong>Tunis Judo Open 2026</strong></td><td data-label=\"Category\" class=\"ds-mono\">SENIOR</td><td data-label=\"Count\">1 / 32</td><td data-label=\"State\"><span class=\"ds-badge-ok\">OPEN</span></td></tr></tbody></table></section>",
+      "css": ".ds-sheet { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border-hairline, #D5DBD7); border-top: 2px solid var(--border-ledger, #111615); font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-sheet-header { padding: 14px var(--space-5, 20px); border-bottom: 1px solid var(--border-ledger, #111615); display: flex; align-items: center; justify-content: space-between; gap: 12px; } .ds-sheet-title { margin: 0; font-size: var(--text-base, 0.9375rem); font-weight: 600; color: var(--ink-primary, #111615); } .ds-sheet-meta { font-size: var(--text-xs, 0.75rem); color: var(--ink-muted, #4A544F); font-variant-numeric: tabular-nums; } .ds-ledger-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm, 0.875rem); } .ds-ledger-table th { text-align: left; font-size: var(--text-xs, 0.75rem); font-weight: 600; color: var(--ink-muted, #4A544F); background: var(--bg-ground, #F7F8F7); padding: 10px 16px; border-bottom: 1px solid var(--border-hairline, #D5DBD7); } .ds-ledger-table td { padding: 12px 16px; border-bottom: 1px solid var(--border-row, #E8ECE9); font-variant-numeric: tabular-nums; color: var(--ink-primary, #111615); } .ds-ledger-table tbody tr:last-child td { border-bottom: none; } .ds-ledger-table tbody tr:hover { background: var(--bg-subtle, #F2F4F2); } .ds-mono { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.8125rem; } .ds-badge-ok { display: inline-flex; padding: 2px 8px; border-radius: var(--radius-sm, 3px); font-size: var(--text-xs, 0.75rem); font-weight: 600; background: var(--status-ok-bg, #E6F4EC); color: var(--status-ok-ink, #0B6B3A); } @media (max-width: 720px) { .ds-ledger-table thead { display: none; } .ds-ledger-table tbody, .ds-ledger-table tr { display: block; } .ds-ledger-table tr { padding: 12px 16px; border-bottom: 1px solid var(--border-row, #E8ECE9); } .ds-ledger-table tbody tr:last-child { border-bottom: none; } .ds-ledger-table td { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: none; text-align: right; } .ds-ledger-table td::before { content: attr(data-label); font-size: var(--text-xs, 0.75rem); font-weight: 600; color: var(--ink-muted, #4A544F); text-align: left; flex-shrink: 0; } .ds-ledger-table td.ds-td-primary { display: block; text-align: left; padding-bottom: 6px; } .ds-ledger-table td.ds-td-primary::before { display: none; } }"
+    },
+    {
+      "name": "Roster List",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Flush hairline-ruled row list used inside Club Roster panels without nested cards or bullets.",
+      "html": "<div class=\"ds-roster-list\"><div class=\"ds-roster-row\"><div><div class=\"ds-roster-name\">Anis Ben Ali</div><div class=\"ds-roster-meta\">Judo · anis@carthage-judo.tn</div></div><button type=\"button\" class=\"ds-roster-remove\" aria-label=\"Remove Anis Ben Ali\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/></svg></button></div><div class=\"ds-roster-row\"><span class=\"ds-roster-name\">Sami Trabelsi</span><span class=\"ds-roster-mono\">LIC-1001 · SENIOR</span></div></div>",
+      "css": ".ds-roster-list { border-top: 1px solid var(--border-hairline, #D5DBD7); font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-roster-row { padding: 10px 0; border-bottom: 1px solid var(--border-row, #E8ECE9); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 12px); } .ds-roster-row:last-child { border-bottom: none; } .ds-roster-name { font-size: var(--text-sm, 0.875rem); font-weight: 600; color: var(--ink-primary, #111615); } .ds-roster-meta { font-size: var(--text-xs, 0.75rem); color: var(--ink-muted, #4A544F); } .ds-roster-mono { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.75rem; color: var(--ink-muted, #4A544F); } .ds-roster-remove { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 10px; border-radius: var(--radius-md, 4px); border: 1px solid #E2B3AD; background: var(--bg-surface, #FFFFFF); color: var(--status-err-ink, #A6261B); cursor: pointer; transition: background-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)), border-color var(--ease-ui, 160ms cubic-bezier(0.2, 0.8, 0.2, 1)); } .ds-roster-remove:hover { background: var(--status-err-bg, #FCE8E6); border-color: var(--status-err-ink, #A6261B); } .ds-roster-remove:focus-visible { outline: 2px solid var(--accent, #C83E2B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Match Scoreboard",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Signature live match header displaying tabular score digits over a chalk ground strip.",
+      "html": "<div class=\"ds-scoreboard\"><div class=\"ds-score-side\"><span class=\"ds-score-hint\">Athlete A</span><span class=\"ds-score-athlete\">Malek Jaziri</span><span class=\"ds-score-digits\">2</span></div><div class=\"ds-score-vs\">VS</div><div class=\"ds-score-side ds-right\"><span class=\"ds-score-hint\">Athlete B</span><span class=\"ds-score-athlete\">Ons Jabeur</span><span class=\"ds-score-digits\">1</span></div></div>",
+      "css": ".ds-scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-5, 20px); padding: var(--space-6, 24px); background: var(--bg-ground, #F7F8F7); border-top: 2px solid var(--border-ledger, #111615); border-bottom: 1px solid var(--border-hairline, #D5DBD7); font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-score-side { display: flex; flex-direction: column; gap: 6px; } .ds-score-side.ds-right { text-align: right; align-items: flex-end; } .ds-score-hint { font-size: var(--text-xs, 0.75rem); color: var(--ink-muted, #4A544F); } .ds-score-athlete { font-size: var(--text-md, 1.0625rem); font-weight: 600; color: var(--ink-primary, #111615); } .ds-score-digits { font-size: var(--text-score, 2rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--ink-primary, #111615); } .ds-score-vs { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: var(--text-sm, 0.875rem); color: var(--ink-muted, #4A544F); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Swiss Olympic Timing Ledger",
+    "overview": "SportFlow is an operational competition-management console built for federation administrators, organizers, coaches, and athletes operating across REST, SOAP license verification, gRPC eligibility checks, and RabbitMQ event dispatch. Its aesthetic rejects soft-shadowed SaaS templates, rounded hero-metric cards, ambient dark modes, and decorative gradients in favor of daylight print-ledger precision: crisp white data sheets (`#FFFFFF`) anchored by heavy charcoal top rules (`2px solid #111615`), seated over a quiet chalk ground (`#F7F8F7`) beside a mineral graphite navigation rail (`#ECEFED`).\n\nEvery structural line, tabular column, and status indicator serves fast operational scanning under bright venue or office light. Typography pairs self-hosted `Public Sans` with strict `tabular-nums` alignment on counts and live scores alongside `JetBrains Mono` for identifiers, routing keys, category codes, and UTC timestamps. A single Timing Vermilion accent (`#C83E2B`) is rationed for primary actions, live match state, unread alert counters, and focus indicators so active control paths stand out immediately without visual noise.",
+    "keyCharacteristics": [
+      "Daylight mineral palette built on subtle cool-neutral slate steps (`#F7F8F7`, `#ECEFED`, `#FFFFFF`) and deep charcoal ink (`#111615`) rather than neutral pure grays.",
+      "Structural hierarchy conveyed through border weight contrast (`2px` top ledger rules vs. `1px` structural hairlines and `1px` internal row rules) rather than drop shadows.",
+      "Strict square (`0px`) container sheets paired with tight `3px`–`4px` corners on interactive buttons, form controls, navigation items, and status badges.",
+      "Self-hosted `Public Sans` workhorse UI typography paired with `JetBrains Mono` reserved strictly for technical IDs, timestamps, categories, and scores.",
+      "Single Timing Vermilion accent (`#C83E2B`) reserved for primary creation/start CTAs, unread indicators, live badges, and keyboard focus rings."
+    ],
+    "rules": [
+      {
+        "name": "The One-Accent Ledger Rule",
+        "body": "Timing Vermilion (`#C83E2B`) is reserved strictly for primary actions, live match badges, unread notification counters, and focus rings; secondary toggles and active navigation states use Charcoal Ink (`#111615`) so red never competes with semantic error states.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mineral Neutral Step Rule",
+        "body": "Structural surfaces step cleanly from Daylight Chalk (`#F7F8F7`) to Mineral Graphite (`#ECEFED`) to Ledger White (`#FFFFFF`) without warm beige or pure neutral grays, maintaining crisp contrast under venue lighting.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every numeric counter, capacity ratio (`1 / 32`), table data cell, scoreboard digit, and timestamp applies `font-variant-numeric: tabular-nums` so aligned columns never jitter during 2-second live polling.",
+        "section": "typography"
+      },
+      {
+        "name": "The Monospace-For-Telemetry Rule",
+        "body": "`JetBrains Mono` is strictly restricted to machine identifiers, category slugs, routing keys, match scores (`2 : 1`), and UTC timestamps; headings, navigation, and prose remain in `Public Sans`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Ledger Rule",
+        "body": "Resting sheets, tables, stats strips, and inputs carry zero drop shadows; elevation appears solely when a modal slide-over drawer (`--shadow-drawer`) enters above the operational workspace.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do anchor major data tables, stat strips, and match panels inside `.sheet` or `.ledger-strip` containers topped by `2px solid #111615` ledger rules and `0px` corners.",
+      "Do reserve Timing Vermilion (`#C83E2B`) strictly for primary creation/start CTAs, unread counters, live match states (`LIVE`, `START`), the brand status dot, and focus rings (`<=10%` of any screen).",
+      "Do apply `tabular-nums` (`.tabular`) to all numeric counts, participant ratios, scoreboard digits, and table cells, and `.mono` (`JetBrains Mono`) to UUIDs, categories, licenses, routing keys, and UTC timestamps.",
+      "Do render multi-service outcomes (`PENDING`, `ACCEPTED`, `REJECTED` with explicit reason codes and `503` notices) directly using semantic `Badge` and `Alert` components rather than hiding failure states behind generic spinners.",
+      "Do use `Drawer` for CRUD creation/editing workflows and `lucide-react` icons at `strokeWidth={1.75}` consistently across navigation, actions, and alerts."
+    ],
+    "donts": [
+      "Don't add drop shadows, frosted glass/backdrop-blur, or rounded pill corners (`>4px`) to resting cards, tables, or stat strips; keep surfaces flat and separated by tonal steps and hairline rules.",
+      "Don't place kickers or eyebrows above headings, add decorative section numbers (`01 / 02`), or apply gradient fills to text or buttons.",
+      "Don't use monospace typography as decorative chrome on page titles, button prose, or navigation labels.",
+      "Don't substitute Unicode glyphs or emoji for `lucide-react` vector icons.",
+      "Don't use Timing Vermilion (`#C83E2B`) for neutral filter tabs or active navigation items; use Charcoal Ink (`#111615`) via `.btn-ink` and `.rail-link.active`."
+    ]
+  }
+}
