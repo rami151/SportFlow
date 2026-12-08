@@ -36,6 +36,132 @@ services:
       timeout: 5s
       retries: 5
 
+  eligibility-service:
+    build:
+      context: .
+      dockerfile: eligibility-service/Dockerfile
+    container_name: sportflow-eligibility-service
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+      - "9096:9096"
+    environment:
+      PORT: 8086
+      GRPC_PORT: 9096
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8086/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  competition-service:
+    build:
+      context: .
+      dockerfile: competition-service/Dockerfile
+    container_name: sportflow-competition-service
+    restart: unless-stopped
+    ports:
+      - "8084:8084"
+    environment:
+      PORT: 8084
+      SPRING_PROFILES_ACTIVE: ${COMPETITION_PROFILE:-mock}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: competitions_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-guest}
+      RABBITMQ_EXCHANGE: sportflow.events
+      ELIGIBILITY_GRPC_HOST: eligibility-service
+      ELIGIBILITY_GRPC_PORT: 9096
+      FEDERATION_SOAP_URL: http://federation-service:8085/ws
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eligibility-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  live-service:
+    build:
+      context: .
+      dockerfile: live-service/Dockerfile
+    container_name: sportflow-live-service
+    restart: unless-stopped
+    ports:
+      - "8087:8087"
+      - "9097:9097"
+    environment:
+      PORT: 8087
+      GRPC_PORT: 9097
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: live_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-guest}
+      RABBITMQ_EXCHANGE: sportflow.events
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8087/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  notification-stats-service:
+    build:
+      context: .
+      dockerfile: notification-stats-service/Dockerfile
+    container_name: sportflow-notification-stats-service
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      PORT: 8088
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: notifications_stats_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-guest}
+      RABBITMQ_EXCHANGE: sportflow.events
+      RABBITMQ_QUEUE: notification.queue
+      RABBITMQ_DLX: sportflow.dlx
+      RABBITMQ_DLQ: notification.dlq
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8088/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
 volumes:
   postgres_data:
   rabbitmq_data:
