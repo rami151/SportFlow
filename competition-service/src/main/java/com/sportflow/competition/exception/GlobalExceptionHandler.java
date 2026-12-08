@@ -58,6 +58,16 @@ public class GlobalExceptionHandler {
                 ));
     }
 
+    @ExceptionHandler(FederationServiceUnavailableException.class)
+    public ResponseEntity<ErrorResponse> handleFederationUnavailable(FederationServiceUnavailableException ex) {
+        log.error("Federation SOAP service unavailable: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(new ErrorResponse(
+                        HttpStatus.SERVICE_UNAVAILABLE.value(),
+                        "Federation verification service is unavailable. Registration has been retained as PENDING."
+                ));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationErrors(MethodArgumentNotValidException ex) {
         List<String> errors = ex.getBindingResult().getFieldErrors().stream()

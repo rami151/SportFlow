@@ -1,0 +1,63 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: false
+      routes:
+        - id: user-service
+          uri: ${USER_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/auth/**
+        - id: club-service
+          uri: ${CLUB_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/clubs/**
+        - id: athlete-service
+          uri: ${ATHLETE_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/athletes/**
+        - id: competition-service
+          uri: ${COMPETITION_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/competitions/**,/api/registrations/**
+        - id: federation-service
+          uri: ${FEDERATION_SERVICE_URL:http://localhost:8085}
+          predicates:
+            - Path=/ws/**
+        - id: live-service
+          uri: ${LIVE_SERVICE_URL:http://localhost:8087}
+          predicates:
+            - Path=/api/live/**
+        - id: notification-stats-service
+          uri: ${NOTIFICATION_STATS_SERVICE_URL:http://localhost:8088}
+          predicates:
+            - Path=/api/notifications/**,/api/stats/**
+
+jwt:
+  secret: ${JWT_SECRET:SportFlowDefaultDevJwtSecretKeyMustBeAtLeast32BytesLong2026}
+  enabled: ${GATEWAY_JWT_ENABLED:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
