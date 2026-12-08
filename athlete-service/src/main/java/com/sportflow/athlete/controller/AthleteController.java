@@ -1,4 +1,4 @@
-
+package com.sportflow.athlete.controller;
 
 import com.sportflow.athlete.dto.AthleteRequest;
 import com.sportflow.athlete.dto.AthleteResponse;
